@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Azra Pranan — Videografer, Fotografer, Editor &amp; Desainer Grafis</title>
+<meta name="description" content="Portofolio videografi, fotografi, editing video, dan desain grafis.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-cur">
+
+<div class="cur" id="cur"><span id="curT">Lihat</span></div>
+<div class="prog" id="prog"></div>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top" id="logo">Azra Pranan</a>
+  <nav>
+    <a href="#video">Video</a>
+    <a href="#foto">Foto</a>
+    <a href="#desain">Desain</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#kontak" class="keep" id="navContact">Kontak</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="bg" id="heroBg"></div>
+    <div class="veil"></div>
+    <div class="hero-in">
+      <p class="tag" id="roles">Videografer · Fotografer · Editor · Desainer Grafis</p>
+      <h1 aria-label="Muhammad Azra Pranan">
+        <span class="ln"><span style="--i:0" id="nameA">Muhammad</span></span>
+        <span class="ln"><span style="--i:1" id="nameB">Azra Pranan</span></span>
+      </h1>
+      <p class="sub" id="lead">Video, foto, dan desain grafis untuk konten dan promosi, dari pengambilan gambar sampai hasil akhir.</p>
+      <div class="cta-row">
+        <button class="btn main" id="playFeat" data-cur="Putar">▶ Putar video unggulan</button>
+        <a class="btn ghost" href="#video">Lihat semua karya ↓</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><i></i>Scroll</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="tr" id="mq"></div>
+  </div>
+
+
+  <!-- ===== VIDEO ===== -->
+  <section id="video">
+    <div class="wrap sec" style="padding-bottom:0">
+      <div class="sec-h rv"><h2><span class="ln"><span>Video</span></span></h2><small id="vcount"></small></div>
+    </div>
+
+    <div class="pin" id="pin">
+      <div class="sticky">
+        <div class="label"><span>Vertikal · <b id="pc">0</b> video</span><span>Geser ↓ untuk menjelajah</span></div>
+        <div class="track" id="track"></div>
+        <div class="bar"><i id="barI"></i></div>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding-top:70px">
+      <p class="sub-h">Horizontal · <span id="lc">0</span> video</p>
+      <div class="land" id="landGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOTO ===== -->
+  <section id="foto">
+    <div class="wrap sec">
+      <div class="sec-h rv"><h2><span class="ln"><span>Foto</span></span></h2><small id="phc"></small></div>
+      <div class="pgrid" id="photoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== DESAIN ===== -->
+  <section id="desain">
+    <div class="wrap sec">
+      <div class="sec-h rv"><h2><span class="ln"><span>Desain</span></span></h2><small id="dc"></small></div>
+      <div class="dgrid" id="designGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== TENTANG ===== -->
+  <section id="tentang">
+    <div class="wrap about">
+      <h2>Kreator visual<br>dengan <em>fokus</em><br>pada detail.</h2>
+      <div>
+        <div class="ph rv" id="aboutPh" hidden></div>
+        <!-- Paragraf Tentang diisi dari SITE.about di js/data.js -->
+        <div id="aboutText"></div>
+        <div class="sk rv" style="--d:.25s"><span>Videografi</span><span>Fotografi</span><span>Editing video</span><span>Desain grafis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <h2 class="rv">Mari buat<span>sesuatu bersama.</span></h2>
+      <div class="clinks rv" id="clinks"></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>© <span id="yr"></span> <span id="footName">Muhammad Azra Pranan</span></span><a href="#top">Kembali ke atas ↑</a></footer>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
