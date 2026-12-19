@@ -9,6 +9,13 @@
     $("#nameA").textContent = S.firstName;
     $("#nameB").textContent = S.lastName;
     $("#logo").textContent  = S.short || full;
+    $("#logo").addEventListener("click", () => {
+      $$(".hero h1 .ln > span").forEach((el, i) => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = `nameIn 1.05s var(--ease) ${(.18 * i + .08).toFixed(2)}s forwards`;
+      });
+    });
     $("#footName").textContent = full;
     $("#roles").textContent = S.roles;
     $("#lead").textContent  = S.lead;
@@ -180,3 +187,4 @@
     go();
   })();
 })();
+```[cite: 5, 9]
