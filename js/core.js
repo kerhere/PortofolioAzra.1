@@ -48,9 +48,9 @@ async function loadFeatured(vids){
 /* Daftar kontak yang terisi → [{label, href}] */
 function contactLinks(){
   const c = CFG.contact, out = [];
-  if(c.email)     out.push({ label: c.email,   href: "mailto:" + c.email });
+  if(c.email)     out.push({ label: "Email",    href: "mailto:" + c.email });
   if(c.whatsapp)  out.push({ label: "WhatsApp", href: "https://wa.me/" + c.whatsapp.replace(/\D/g, "") });
-  if(c.instagram) out.push({ label: "Instagram", href: "https://instagram.com/" + c.instagram.replace(/^@/, "") });
+  if(c.instagram) out.push({ label: "Instagram", href: /^https?:/i.test(c.instagram) ? c.instagram : "https://instagram.com/" + c.instagram.replace(/^@/, "") });
   if(c.cv)        out.push({ label: "Unduh CV", href: c.cv });
   return out;
 }
