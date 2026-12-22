@@ -9,13 +9,6 @@
     $("#nameA").textContent = S.firstName;
     $("#nameB").textContent = S.lastName;
     $("#logo").textContent  = S.short || full;
-    $("#logo").addEventListener("click", () => {
-      $$(".hero h1 .ln > span").forEach((el, i) => {
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = `nameIn 1.05s var(--ease) ${(.18 * i + .08).toFixed(2)}s forwards`;
-      });
-    });
     $("#footName").textContent = full;
     $("#roles").textContent = S.roles;
     $("#lead").textContent  = S.lead;
@@ -47,6 +40,8 @@
   port.forEach((v, i) => $("#track").appendChild(card(v, i + 1)));
   land.forEach((v, i) => $("#landGrid").appendChild(card(v, i + 1, "clip")));
   photos.forEach((p, i)  => $("#photoGrid").appendChild(card(p, i + 1, "clip")));
+  /* atur kotak foto: tinggi baris = lebar kolom, lalu jadikan foto 1 besar & beberapa lebar
+     agar tidak ada sel kosong di baris terakhir (hitungan otomatis dari jumlah foto & kolom) */
   function packGrid(grid){
     const cards = Array.from(grid.children), n = cards.length;
     if(!n || !grid.clientWidth) return;
@@ -78,10 +73,9 @@
   const seq = words.map(w => `<b>${w}</b><em>✦</em>`).join("");
   $("#mq").innerHTML = seq + seq + seq + seq;
 
-  /* hero: pakai gradien yang sama dengan .bgfx (tanpa thumbnail video) */
+  /* hero: tombol putar video unggulan (latar hero memakai gradien halaman) */
   const feat = await loadFeatured(vids);
   if(feat){
-    $("#heroBg").style.backgroundImage = "none";
     $("#playFeat").onclick = () => openLightbox([feat], 0);
   }else $("#playFeat").hidden = true;
 
@@ -110,6 +104,7 @@
     pin.style.height = (dist + innerHeight) + "px";
   }
   function onScroll(){
+    /* bar progres atas */
     const max = document.documentElement.scrollHeight - innerHeight;
     $("#prog").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     if(!desktop()) return;
@@ -121,6 +116,7 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { measure(); onScroll(); });
   addEventListener("load", () => { measure(); onScroll(); });
+  /* gambar vertikal memengaruhi lebar track, ukur ulang saat termuat */
   $$("#track img").forEach(im => im.addEventListener("load", () => { measure(); onScroll(); }));
   measure(); onScroll();
 
@@ -136,15 +132,16 @@
     });
     document.addEventListener("mouseleave", () => cur.classList.remove("on"));
   }else document.body.classList.remove("has-cur");
-
-  /* ---------- latar gradien yang berubah saat scroll ---------- */
+  /* ---------- latar gradien yang berubah saat scroll ----------
+     Tiap bagian punya 3 warna (atas, tengah, bawah gradien). Warna berpindah halus
+     ketika bagian berganti. Ubah warna di PALETTE (pakai warna gelap supaya teks tetap terbaca). */
   const PALETTE = {
-    hero:    ["#0a0a0a", "#181d12", "#0a0a0a"],
-    video:   ["#05141b", "#0b2d38", "#0a1116"],
-    foto:    ["#1b0a15", "#3a1226", "#100a0e"],
-    desain:  ["#0d0a22", "#1f1650", "#0a0a16"],
-    tentang: ["#08170f", "#16382a", "#09110c"],
-    kontak:  ["#0a0a0a", "#222c0a", "#0a0a0a"]
+    hero:    ["#0a0a0a", "#0e100a", "#262c12"],
+    video:   ["#05141b", "#0b2d38", "#0a1116"],   // biru-hijau tua
+    foto:    ["#1b0a15", "#3a1226", "#100a0e"],   // merah anggur
+    desain:  ["#0d0a22", "#1f1650", "#0a0a16"],   // indigo
+    tentang: ["#08170f", "#16382a", "#09110c"],   // hijau tua
+    kontak:  ["#0a0a0a", "#222c0a", "#0a0a0a"]    // zaitun dengan nuansa limau
   };
   (function bgGradient(){
     const fx = $("#bgfx");
@@ -161,6 +158,7 @@
       const tops = anchors.map(a => a.el.getBoundingClientRect().top + scrollY);
       let i = 0; while(i < anchors.length - 1 && mid >= tops[i + 1]) i++;
       const n = Math.min(i + 1, anchors.length - 1);
+      /* warna bertahan di separuh awal bagian, lalu berpindah ke bagian berikutnya */
       const t = i === n ? 0 : ease(Math.min(1, Math.max(0, ((mid - tops[i]) / ((tops[n] - tops[i]) || 1) - 0.4) / 0.6)));
       const a = pal(anchors[i].k), b = pal(anchors[n].k);
       target = a.map((c, j) => c.map((v, m) => lerp(v, b[j][m], t)));
@@ -187,4 +185,3 @@
     go();
   })();
 })();
-```[cite: 5, 9]
