@@ -7,7 +7,7 @@
    Tulis bagian "about" dengan kata-kata Azra sendiri: mulai dari kapan berkarya,
    pernah mengerjakan apa, dan alat apa yang dipakai. */
 const SITE = {
-  firstName: "Mohammad",                 // baris pertama nama besar
+  firstName: "Muhammad",                 // baris pertama nama besar
   lastName:  "Azra Pranan",              // baris kedua
   short:     "Azra Pranan",              // nama pendek di menu & footer
   roles:     "Videografer · Fotografer · Editor · Desainer Grafis",
@@ -28,9 +28,9 @@ const SITE = {
    instagram : username saja tanpa @
    cv        : tautan CV (link Drive "Siapa saja yang memiliki link") */
 const CONTACT = {
-  email: "",
-  whatsapp: "http://wa.me/6287865144624",
-  instagram: "",
+  email: "Azrasumi7@gmail.com",
+  whatsapp: "6287865144624",
+  instagram: "https://www.instagram.com/azurawaa/",
   cv: ""
 };
 
